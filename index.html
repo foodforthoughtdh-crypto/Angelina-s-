@@ -30,19 +30,24 @@ body{font-family:'Newsreader','Georgia',serif;max-width:520px;margin:0 auto;padd
 .sec-ct{font-size:11px;font-family:'DM Sans',sans-serif}
 .dc{margin-bottom:2px;background:#fff;border-radius:8px;border:1px solid #eee;overflow:hidden;transition:background .2s}
 .dc.dn{background:#f4f7f2;border-color:#d5e0cd}
+.dc.nd{background:#fef5f3;border-color:#f0d0c8}
 .dh{display:flex;align-items:center;padding:10px 12px;gap:10px}
 .cb{width:22px;height:22px;border-radius:6px;border:2px solid #ccc;background:transparent;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;line-height:1;transition:all .15s}
 .cb.ck{border-color:#27ae60;background:#27ae60}
+.cb.nd{border-color:#c0392b;background:#c0392b}
 .cbs{width:18px;height:18px;border-radius:4px;border:1.5px solid #ccc}
 .cbs.ck{border-color:#27ae60;background:#27ae60}
+.cbs.nd{border-color:#c0392b;background:#c0392b}
 .dnb{flex:1;display:flex;align-items:center;justify-content:space-between;background:none;border:none;cursor:pointer;padding:0;text-align:left}
 .dnn{font-size:15px;color:#1a1a1a;font-weight:400;transition:color .2s}
 .dnn.dn{color:#7a9e6a;text-decoration:line-through}
+.dnn.nd{color:#c0392b;font-weight:600}
 .dct{font-size:11px;font-family:'DM Sans',sans-serif;color:#bbb}
 .il{padding:0 12px 8px 44px;border-top:1px solid #f0f0ec}
 .ib{display:flex;align-items:center;gap:10px;padding:7px 0;width:100%;background:none;border:none;cursor:pointer;text-align:left}
 .ibl{font-size:14px;font-family:'DM Sans',sans-serif;color:#444;transition:color .15s}
 .ibl.ck{color:#aaa;text-decoration:line-through}
+.ibl.nd{color:#c0392b;font-weight:500}
 .bb{position:fixed;bottom:0;left:0;right:0;background:rgba(250,250,248,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-top:1px solid #e0ddd8;padding:12px 16px;display:flex;gap:10px;justify-content:center;z-index:100}
 .br{padding:12px 20px;background:#fff;border:1px solid #ddd;border-radius:10px;font-size:13px;font-family:'DM Sans',sans-serif;cursor:pointer;color:#888}
 .bs{padding:12px 32px;background:#1a1a1a;border:none;border-radius:10px;font-size:13px;font-weight:600;font-family:'DM Sans',sans-serif;cursor:pointer;color:#fff;display:flex;align-items:center;gap:8px}
@@ -70,16 +75,16 @@ const M={
 "DESSERTS":{"Rhubarb & Almond Cake":["Rhubarb","Ground almonds","Butter","Eggs","Sugar","Whipped vanilla mascarpone","Rhubarb sorbet"],"Chocolate Mousse":["Dark chocolate 70%","Eggs","Cream","Sugar","Espresso ice cream","Chocolate crumb"],"Sticky Toffee Pudding":["Dates","Butter","Eggs","Plain flour","Sugar","Golden syrup","Toffee sauce","Rum & raisin ice cream","Crushed pecans"],"Cheese Plate":["Cheese selection","Black Irish butter","Grapes","Crackers"]},
 "SUB-RECIPES":{"Romesco Sauce":["Roasted red peppers","Toasted almonds","Stale bread","Roasted garlic","Sherry vinegar","Smoked paprika","EVOO"],"Sauce Gribiche":["Hard-boiled eggs","Cornichons","Capers","Dijon mustard","EVOO","Tarragon","Flat-leaf parsley","White wine vinegar"],"Salsa Verde":["Flat-leaf parsley","Mint","Basil","Anchovy fillets","Capers","Garlic","EVOO","Red wine vinegar"],"Dashi Butter Sauce":["Dashi stock","Butter","Soy sauce","Mirin"],"Pepper Sauce":["Green peppercorns","Shallots","Brandy","Cream","Beef stock","Dijon mustard"],"Roast Garlic Mayo":["Egg yolks","Roast garlic","Dijon mustard","Vegetable oil","Lemon juice"],"Hazelnut Dressing":["Hazelnut oil","Sherry vinegar","Dijon mustard","Honey"],"Chilli Crack":["Chilli flakes","Sesame seeds","Garlic","Soy sauce","Sugar","Vegetable oil"],"Pizza Dough":["00 flour","Yeast","Salt","EVOO","Water"]}
 };
-
+ 
 const SK="angelinas-prep-v1";
 function ld(){try{const r=localStorage.getItem(SK);if(!r)return{};const p=JSON.parse(r);return p.date===new Date().toDateString()?p.checked||{}:{}}catch(e){return{}}}
 function sv(c){try{localStorage.setItem(SK,JSON.stringify({date:new Date().toDateString(),checked:c}))}catch(e){}}
 function fd(o){const d=new Date();d.setDate(d.getDate()+(o||0));const days=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],mos=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];return days[d.getDay()]+" "+d.getDate()+" "+mos[d.getMonth()]}
-
+ 
 let ck=ld(),exS={},exD={},sq="",sp=false;
 Object.keys(M).forEach(s=>{exS[s]=true});
 Object.entries(M).forEach(([s,ds])=>{Object.keys(ds).forEach(d=>{exD[s+"||"+d]=true})});
-
+ 
 function gk(s,d,i){return s+"||"+d+"||"+i}
 function ti(s,d,i){const k=gk(s,d,i);if(ck[k])delete ck[k];else ck[k]=true;sv(ck);R()}
 function td(s,d,items){const all=items.every(i=>ck[gk(s,d,i)]);items.forEach(i=>{const k=gk(s,d,i);if(all)delete ck[k];else ck[k]=true});sv(ck);R()}
@@ -87,55 +92,58 @@ function ts(s){exS[s]=!exS[s];R()}
 function tde(s,d){const k=s+"||"+d;exD[k]=!exD[k];R()}
 function ct(){let t=0;Object.values(M).forEach(ds=>Object.values(ds).forEach(items=>t+=items.length));return t}
 function cc(){return Object.keys(ck).length}
-
+ 
 function bm(){
 const l=["*ANGELINA'S — Prep List*","*"+fd(1)+"*",""];let h=false;
-Object.entries(M).forEach(([sec,ds])=>{const sl=[];Object.entries(ds).forEach(([d,items])=>{const o=items.filter(i=>!ck[gk(sec,d,i)]);if(o.length>0){sl.push("*"+d+"*");o.forEach(i=>sl.push("  ▫ "+i));sl.push("")}});if(sl.length>0){l.push("━━ "+sec+" ━━");l.push(...sl);h=true}});
-if(!h)l.push("✅ Everything prepped — nothing outstanding.");return l.join("\n")}
-
+Object.entries(M).forEach(([sec,ds])=>{const sl=[];Object.entries(ds).forEach(([d,items])=>{const needed=items.filter(i=>ck[gk(sec,d,i)]);if(needed.length>0){sl.push("*"+d+"*");needed.forEach(i=>sl.push("  ▫ "+i));sl.push("")}});if(sl.length>0){l.push("━━ "+sec+" ━━");l.push(...sl);h=true}});
+if(!h)l.push("✅ Nothing needed — all prepped.");return l.join("\n")}
+ 
 function sw(){window.open("https://wa.me/?text="+encodeURIComponent(bm()),"_blank")}
 function ra(){ck={};sv(ck);R()}
-
+ 
 function flt(){if(!sq.trim())return M;const q=sq.toLowerCase(),f={};Object.entries(M).forEach(([s,ds])=>{const fd2={};Object.entries(ds).forEach(([d,items])=>{if(d.toLowerCase().includes(q)||items.some(i=>i.toLowerCase().includes(q)))fd2[d]=items});if(Object.keys(fd2).length>0)f[s]=fd2});return f}
-
+ 
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;")}
-
+ 
 // Make functions available globally
 window.ti=ti;window.td=td;window.ts=ts;window.tde=tde;window.sw=sw;window.ra=ra;
-
+ 
 function R(){
 const app=document.getElementById("app");
+const scrollY=window.scrollY;
 if(sp){Rp(app);return}
-const data=flt(),total=ct(),c=cc(),out=total-c,pct=total>0?Math.round((c/total)*100):0;
-let h=`<div class="header"><h1>A N G E L I N A ' S</h1><p class="sub">Prep Checklist</p><p class="dt">for ${fd(1)}</p></div>
-<div class="prog"><div class="prog-row"><span>${c} of ${total} prepped</span><span class="prog-out" style="color:${out>0?'#c0392b':'#27ae60'}">${out>0?out+' outstanding':'All done ✓'}</span></div><div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${pct===100?'#27ae60':'#1a1a1a'}"></div></div></div>
+const data=flt(),total=ct(),c=cc(),pct=total>0?Math.round((c/total)*100):0;
+let h=`<div class="header"><h1>A N G E L I N A ' S</h1><p class="sub">Prep List</p><p class="dt">for ${fd(1)}</p></div>
+<div class="prog"><div class="prog-row"><span>Tap items you need to prep</span><span class="prog-out" style="color:${c>0?'#c0392b':'#999'}">${c>0?c+' items needed':'Nothing selected'}</span></div><div class="prog-bar"><div class="prog-fill" style="width:${pct}%;background:${c>0?'#c0392b':'#e8e5e0'}"></div></div></div>
 <div class="srch"><input type="text" id="si" placeholder="Search dishes or ingredients..." value="${esc(sq)}"></div>`;
-
+ 
 Object.entries(data).forEach(([sec,ds])=>{
 const st=Object.values(ds).reduce((a,items)=>a+items.length,0);
 const sc=Object.entries(ds).reduce((a,[d,items])=>a+items.filter(i=>ck[gk(sec,d,i)]).length,0);
 const ie=exS[sec];
-h+=`<div style="margin-bottom:12px"><button class="sec-btn" onclick="ts('${esc(sec)}')"><span class="sec-lbl">${esc(sec)}</span><span class="sec-ct" style="color:${sc===st?'#27ae60':'#999'}">${sc}/${st} ${ie?'▾':'▸'}</span></button>`;
+h+=`<div style="margin-bottom:12px"><button class="sec-btn" onclick="ts('${esc(sec)}')"><span class="sec-lbl">${esc(sec)}</span><span class="sec-ct" style="color:${sc>0?'#c0392b':'#999'}">${sc>0?sc+' needed':''} ${ie?'▾':'▸'}</span></button>`;
 if(ie){h+='<div style="padding-top:4px">';
 Object.entries(ds).forEach(([d,items])=>{
-const dk=sec+"||"+d,de=exD[dk],dc=items.filter(i=>ck[gk(sec,d,i)]).length,ad=dc===items.length;
+const dk=sec+"||"+d,de=exD[dk],dc=items.filter(i=>ck[gk(sec,d,i)]).length,anyNeeded=dc>0;
 const itemsJson=JSON.stringify(items).replace(/'/g,"\\'").replace(/"/g,"&quot;");
-h+=`<div class="dc${ad?' dn':''}"><div class="dh"><button class="cb${ad?' ck':''}" onclick="event.stopPropagation();td('${esc(sec)}','${esc(d)}',${itemsJson})">${ad?'✓':''}</button><button class="dnb" onclick="tde('${esc(sec)}','${esc(d)}')"><span class="dnn${ad?' dn':''}">${esc(d)}</span><span class="dct">${dc}/${items.length} ${de?'▾':'▸'}</span></button></div>`;
-if(de){h+='<div class="il">';items.forEach(i=>{const ic=!!ck[gk(sec,d,i)];h+=`<button class="ib" onclick="ti('${esc(sec)}','${esc(d)}','${esc(i)}')"><div class="cb cbs${ic?' ck':''}">${ic?'✓':''}</div><span class="ibl${ic?' ck':''}">${esc(i)}</span></button>`});h+='</div>'}
+h+=`<div class="dc${anyNeeded?' nd':''}"><div class="dh"><button class="cb${anyNeeded?' nd':''}" onclick="event.stopPropagation();td('${esc(sec)}','${esc(d)}',${itemsJson})">${anyNeeded?dc:''}</button><button class="dnb" onclick="tde('${esc(sec)}','${esc(d)}')"><span class="dnn${anyNeeded?' nd':''}">${esc(d)}</span><span class="dct">${dc>0?dc+' needed':''} ${de?'▾':'▸'}</span></button></div>`;
+if(de){h+='<div class="il">';items.forEach(i=>{const ic=!!ck[gk(sec,d,i)];h+=`<button class="ib" onclick="ti('${esc(sec)}','${esc(d)}','${esc(i)}')"><div class="cb cbs${ic?' nd':''}">${ic?'!':''}</div><span class="ibl${ic?' nd':''}">${esc(i)}</span></button>`});h+='</div>'}
 h+='</div>'});h+='</div>'}h+='</div>'});
-
-h+=`<div class="bb"><button class="br" onclick="ra()">Reset</button><button class="bs" onclick="sp=true;R()">Preview & Send${out>0?` <span class='bdg'>${out}</span>`:''}</button></div>`;
+ 
+h+=`<div class="bb"><button class="br" onclick="ra()">Reset</button><button class="bs" onclick="sp=true;R()">Preview & Send${c>0?` <span class='bdg'>${c}</span>`:''}</button></div>`;
 app.innerHTML=h;
+window.scrollTo(0,scrollY);
 const si=document.getElementById("si");
 if(si){const len=sq.length;si.addEventListener("input",function(e){sq=e.target.value;R()});si.setSelectionRange(len,len)}
 }
-
+ 
 function Rp(app){
 const msg=bm(),now=new Date(),time=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
 app.innerHTML=`<div class="pw"><div class="ph"><button onclick="sp=false;R()">←</button><h2>WhatsApp Preview</h2></div><div class="ww"><div class="wb">${esc(msg).replace(/\n/g,'<br>')}</div><div class="wt">${time}</div></div><div class="pb"><button class="pbk" onclick="sp=false;R()">Back to Checklist</button><button class="pwa" onclick="sw()">Send via WhatsApp</button></div></div>`;
 }
-
+ 
 R();
 </script>
 </body>
 </html>
+ 
